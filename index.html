@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Farzana</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #000000, #8b0000);
+    color: white;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.screen {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px 20px;
+}
+
+.hidden {
+    display: none;
+}
+
+h1 {
+    font-size: clamp(2rem, 7vw, 3rem);
+    margin-bottom: 20px;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from {
+        text-shadow: 0 0 10px red;
+    }
+    to {
+        text-shadow: 0 0 25px #ff4d4d;
+    }
+}
+
+.tap-btn {
+    background: #c00000;
+    border: none;
+    color: white;
+    padding: 16px 34px;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 0 20px rgba(255,0,0,0.5);
+}
+
+.tap-btn:hover {
+    transform: scale(1.07);
+}
+
+.message-screen {
+    justify-content: flex-start;
+    padding-top: 60px;
+    padding-bottom: 60px;
+}
+
+.message-box {
+    width: 100%;
+    max-width: 750px;
+    background: rgba(255,255,255,0.08);
+    padding: 28px;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    line-height: 1.8;
+    font-size: clamp(1rem, 3vw, 1.15rem);
+    animation: fadeIn 1.5s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.heart {
+    position: fixed;
+    color: red;
+    animation: float 6s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes float {
+    from {
+        transform: translateY(100vh);
+        opacity: 1;
+    }
+    to {
+        transform: translateY(-10vh);
+        opacity: 0;
+    }
+}
+
+@media (max-width: 600px) {
+    .message-box {
+        padding: 22px;
+        line-height: 1.7;
+    }
+
+    .tap-btn {
+        padding: 14px 28px;
+        font-size: 1rem;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="screen" id="startScreen">
+    <h1>Hey Farzana</h1>
+    <p style="margin-bottom: 25px; font-size: 1.1rem;">
+        made a little birthday surprise for you
+    </p>
+    <button class="tap-btn" onclick="showMessage()">
+        tap here gang 
+    </button>
+</div>
+
+<div class="screen message-screen hidden" id="messageScreen">
+    <h1>Happy Birthday Farzana 🎂</h1>
+
+    <div class="message-box">
+   I know the chocolate’s the obvious gift.. but I wanted to add something a little extra too.<br><br>
+
+        I just wanted to say I hope you had a really good day and that this year brings you lots of happiness and everything you’re hoping for.<br><br>
+
+        You’re genuinely such a sweet person to be around, and getting to know you has been really nice. I appreciate you a lot fr.<br><br>
+
+        That normal birthday message felt a little too basic, so I thought this would be a better way to put it.<br><br>
+	
+	Just know you're hella beautiful and you have an amazing personality and i kinda said a bit too much on the actual birthday message so now im a bit clueless but <br><br>
+
+        Anyways, I hope you like the chocalate and sorry for delaying this <br><br>
+
+        — Taahir 
+    </div>
+</div>
+
+<script>
+function showMessage() {
+    document.getElementById("startScreen").classList.add("hidden");
+    document.getElementById("messageScreen").classList.remove("hidden");
+    createHearts();
+    window.scrollTo(0, 0);
+}
+
+function createHearts() {
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 6000);
+    }, 350);
+}
+</script>
+
+</body>
+</html>
